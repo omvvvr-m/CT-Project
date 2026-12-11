@@ -55,7 +55,7 @@ def send_message(client, message):
 def handle_client(client, address):
     print(f"Handling client: {address}")
     username = None
-    client.settimeout(30)
+    client.settimeout(240)
 
     try:
         while True:
