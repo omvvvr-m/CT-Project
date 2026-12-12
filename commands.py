@@ -3,10 +3,8 @@ import os
 import platform
 import socket
 
-try:
-    from config import SERVER_FILES_DIR
-except ImportError:
-    SERVER_FILES_DIR = "server_files"
+from config import SERVER_FILES_DIR
+from protocol import error
 
 
 def get_time():
@@ -38,14 +36,14 @@ ALLOWED_COMMANDS = {
 
 def execute_command(command_name: str):
     if not command_name or not isinstance(command_name, str):
-        return False, "ERROR|Empty or invalid command."
+        return False, error("Empty or invalid command.")
 
     cmd = command_name.strip().upper()
     if cmd not in ALLOWED_COMMANDS:
-        return False, f"ERROR|Unsupported command: {command_name.strip()}"
+        return False, error(f"Unsupported command: {command_name.strip()}")
 
     try:
-        output = ALLOWED_COMMANDS[cmd]()
+        output = str(ALLOWED_COMMANDS[cmd]()).replace("\r", " ").replace("\n", " ")
         return True, f"OK|{output}"
     except Exception as e:
-        return False, f"ERROR|Command execution failed: {e}"
+        return False, error(f"Command execution failed: {e}")
