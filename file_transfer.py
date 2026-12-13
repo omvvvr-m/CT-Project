@@ -20,7 +20,7 @@ import os
 import re
 
 from config import CHUNK_SIZE, SERVER_FILES_DIR
-from integrity import build_status, calculate_sha256
+from integrity import build_status, calculate_sha256, verify_file
 from protocol import error, receive_exact, receive_message, send_message
 
 MAX_FILE_SIZE = 1024 * 1024 * 1024  # 1 GB
@@ -116,7 +116,7 @@ def handle_upload(sock, buffer, argument, username, log):
                 f.write(chunk)
                 remaining -= len(chunk)
 
-        if calculate_sha256(part_path, CHUNK_SIZE) == digest:
+        if verify_file(part_path, digest):
             os.replace(part_path, final_path)  # بيكتب على الملف الفاضي اللي حجزناه بس
             success = True
             send_message(sock, build_status(name, True))
