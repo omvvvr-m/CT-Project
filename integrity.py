@@ -10,10 +10,10 @@ def calculate_sha256(path, chunk_size=4096):
     return h.hexdigest()
 
 
-def verify_file(path, expected_hash):
+def verify_file(path, expected_hash, chunk_size=4096):
 
     try:
-        actual_hash = calculate_sha256(path)
+        actual_hash = calculate_sha256(path, chunk_size=chunk_size)
     except FileNotFoundError:
         print("File not found.")
         return False

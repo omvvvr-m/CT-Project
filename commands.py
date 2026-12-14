@@ -22,7 +22,13 @@ def get_server_info():
 def list_server_files(files_dir=SERVER_FILES_DIR):
     if not os.path.exists(files_dir):
         return "No server_files directory found."
-    files = sorted(os.listdir(files_dir))
+    files = [
+        name
+        for name in sorted(os.listdir(files_dir))
+        if name != ".gitkeep"
+        and not name.endswith(".part")
+        and os.path.isfile(os.path.join(files_dir, name))
+    ]
     return ", ".join(files) if files else "No files available on server."
 
 

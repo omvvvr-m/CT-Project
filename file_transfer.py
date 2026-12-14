@@ -120,7 +120,7 @@ def handle_upload(sock, buffer, argument, username, log):
             os.replace(part_path, final_path)  # بيكتب على الملف الفاضي اللي حجزناه بس
             success = True
             send_message(sock, build_status(name, True))
-            log.info("UPLOAD ok: %s (%d bytes) from %s", name, size, username)
+            log.info("UPLOAD ok: %s (%d bytes) from %s (sha256=%s)", name, size, username, digest)
         else:
             send_message(sock, build_status(name, False))
             log.warning("UPLOAD hash mismatch: %s from %s", name, username)
@@ -162,7 +162,7 @@ def handle_download(sock, buffer, argument, username, log):
     # الكلاينت لازم يرد بنتيجة الاستقبال
     reply = receive_message(sock, buffer)
     if reply == build_status(name, True):
-        log.info("DOWNLOAD ok: %s to %s", name, username)
+        log.info("DOWNLOAD ok: %s (%d bytes) to %s (sha256=%s)", name, size, username, digest)
     elif reply == build_status(name, False):
         log.warning("DOWNLOAD hash mismatch on client: %s (%s)", name, username)
     else:
@@ -175,6 +175,8 @@ def list_server_files():
     """يرجّع [(اسم, حجم), ...] للملفات الآمنة فقط، مرتبة أبجدياً."""
     files = []
     for name in sorted(os.listdir(SERVER_FILES_DIR)):
+        if name == ".gitkeep":
+            continue
         path = os.path.join(SERVER_FILES_DIR, name)
         if is_safe_filename(name) and os.path.isfile(path):
             files.append((name, os.path.getsize(path)))

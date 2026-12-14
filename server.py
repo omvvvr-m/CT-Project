@@ -4,12 +4,13 @@ Flow: bind/listen -> accept -> one thread per client -> read one request line
 -> dispatch to a handler -> send one response. Every important event is logged.
 """
 
+import os
 import socket
 import threading
 
 import file_transfer
 from commands import execute_command
-from config import PORT, SERVER_HOST, SOCKET_TIMEOUT
+from config import PORT, SERVER_FILES_DIR, SERVER_HOST, SOCKET_TIMEOUT
 from logging_config import setup_logging
 from protocol import (
     error,
@@ -117,9 +118,7 @@ def handle_request(sock, buffer, address, username, raw):
     if command == "USERS":
         send_message(sock, "Users|" + ",".join(online_users()))
     elif command == "LIST_FILES":
-        _, output = execute_command("LIST_FILES")
-        send_message(sock, output)
-        log.info("LIST_FILES by %s", username)
+        file_transfer.handle_list_files(sock, username, log)
     elif command == "RUN":
         handle_run(sock, username, argument)
     elif command == "UPLOAD":
@@ -183,6 +182,7 @@ def handle_client(sock, address):
 # ------------------------------------------------------------------- main
 
 def main():
+    os.makedirs(SERVER_FILES_DIR, exist_ok=True)
     server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     server.bind((SERVER_HOST, PORT))

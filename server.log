@@ -1,0 +1,35 @@
+2026-12-14 05:37:02,402 | INFO | Server started. Clients connect to 192.168.1.5:5000
+2026-12-14 05:38:18,780 | INFO | Connection from ('127.0.0.1', 61879)
+2026-12-14 05:39:01,728 | INFO | Login: alice from ('127.0.0.1', 61879)
+2026-12-14 05:39:36,559 | INFO | Connection from ('127.0.0.1', 49489)
+2026-12-14 05:39:41,856 | INFO | Connection from ('127.0.0.1', 49490)
+2026-12-14 05:39:51,261 | WARNING | Duplicate username 'alice' rejected for ('127.0.0.1', 49489)
+2026-12-14 05:40:21,806 | WARNING | Invalid username 'a|b' from ('127.0.0.1', 49489)
+2026-12-14 05:40:26,618 | INFO | Login: bob from ('127.0.0.1', 49489)
+2026-12-14 05:40:37,672 | INFO | Login: charlie from ('127.0.0.1', 49490)
+2026-12-14 05:42:48,976 | INFO | UPLOAD ok: test tcp .txt (359 bytes) from alice (sha256=2bdeeb42e71a9d6dd665fd8db57731a549e320551979e1fee21cce3b15f06a0e)
+2026-12-14 05:43:04,404 | WARNING | UPLOAD rejected, test tcp .txt already exists
+2026-12-14 05:43:11,357 | INFO | LIST_FILES by bob
+2026-12-14 05:43:48,672 | WARNING | DOWNLOAD rejected, test tcp not found
+2026-12-14 05:44:01,451 | WARNING | DOWNLOAD rejected, test tcp.txt not found
+2026-12-14 05:44:26,811 | INFO | DOWNLOAD ok: test tcp .txt (359 bytes) to charlie (sha256=2bdeeb42e71a9d6dd665fd8db57731a549e320551979e1fee21cce3b15f06a0e)
+2026-12-14 05:45:33,486 | WARNING | DOWNLOAD rejected, invalid name '/secret.tct' from charlie
+2026-12-14 05:45:50,253 | WARNING | DOWNLOAD rejected, t.txt not found
+2026-12-14 05:46:00,846 | WARNING | DOWNLOAD rejected, test tcp.txt not found
+2026-12-14 05:46:12,008 | INFO | DOWNLOAD ok: test tcp .txt (359 bytes) to charlie (sha256=2bdeeb42e71a9d6dd665fd8db57731a549e320551979e1fee21cce3b15f06a0e)
+2026-12-14 05:46:55,070 | INFO | RUN TIME by bob
+2026-12-14 05:47:04,416 | WARNING | Client ('127.0.0.1', 61879) timed out
+2026-12-14 05:47:04,416 | INFO | Disconnected: ('127.0.0.1', 61879) (user=alice)
+2026-12-14 05:47:15,881 | INFO | RUN HOSTNAME by bob
+2026-12-14 05:47:54,676 | INFO | RUN SERVER_INFO by bob
+2026-12-14 05:48:18,753 | INFO | RUN LIST_FILES by bob
+2026-12-14 05:48:39,993 | INFO | RUN LIST_FILES by bob
+2026-12-14 05:48:52,510 | WARNING | RUN rejected/failed: 'WHOAMI' by bob -> ERROR|Unsupported command: WHOAMI
+2026-12-14 05:49:11,030 | INFO | Logout: bob
+2026-12-14 05:49:11,030 | INFO | Disconnected: ('127.0.0.1', 49489) (user=None)
+2026-12-14 05:49:36,601 | INFO | Connection from ('127.0.0.1', 62942)
+2026-12-14 05:49:43,257 | INFO | Login: bob from ('127.0.0.1', 62942)
+2026-12-14 05:49:53,486 | INFO | Logout: bob
+2026-12-14 05:49:53,486 | INFO | Disconnected: ('127.0.0.1', 62942) (user=None)
+2026-12-14 05:50:13,263 | INFO | Logout: charlie
+2026-12-14 05:50:13,263 | INFO | Disconnected: ('127.0.0.1', 49490) (user=None)
